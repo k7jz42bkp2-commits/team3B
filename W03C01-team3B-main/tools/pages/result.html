@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>올해 평가 결과 계산기 — 공가율 내부평가 계산기</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>올해 평가 결과 계산기</h1>
+    <p class="sub">기능 B · <a href="../index.html">시작 페이지로</a> · <a href="criteria.html">평가기준 계산기(기능 A)로</a></p>
+  </header>
+
+  <main class="page">
+    <p class="notice">
+      <strong>[가상 자료]</strong> 가상 표본만 사용합니다. 이 페이지는 브라우저에 저장된 기준·집계만 읽으며 밖으로 보내지 않습니다.
+      이 페이지의 모든 결과는 <strong>"담당 검토 후 확정"</strong>입니다. 점수는 계산 보조용입니다.
+    </p>
+
+    <section class="card">
+      <h2>1. 저장된 기준</h2>
+      <div id="summary"></div>
+    </section>
+
+    <div id="resultArea" hidden>
+      <div id="checkWarn"></div>
+
+      <section class="card">
+        <h2>2. 경고</h2>
+        <div id="warnings"></div>
+      </section>
+
+      <section class="card">
+        <h2>3. 공가율 (연말 기준, 3개년)</h2>
+        <p class="muted">공가율(%) = 공가호수 ÷ 관리호수 × 100, 소수 다섯째 자리까지(여섯째 자리 반올림). 결과는 "담당 검토 후 확정"입니다.</p>
+        <h3>3-1. 단지별</h3>
+        <div id="byComplex"></div>
+        <h3>3-2. 공급유형별</h3>
+        <div id="bySupply"></div>
+        <h3>3-3. 지역본부별 (지역본부 미지정 단지 제외)</h3>
+        <div id="byRegion"></div>
+      </section>
+
+      <section class="card">
+        <h2>4. 지역본부별 평가 (개선율·점수·가점·최종 점수)</h2>
+        <p class="muted">
+          비교 기준 = 직전 2개년 공가율 평균 · 개선율(%) = (비교 기준 − 올해 공가율) ÷ 비교 기준 × 100 ·
+          점수 = 기본점수 + (만점 − 기본점수) × (개선율 + 30) ÷ 60 (개선율 +30% 이상 만점, −30% 이하 기본점수, 비교 기준 0%면 만점) ·
+          최종 점수 = min(점수 + 가점, 만점). 개선율·점수는 소수 둘째 자리까지 표시합니다.
+        </p>
+        <div id="scoreTable"></div>
+        <p><button type="button" class="primary" id="bonusSaveBtn">가점 저장</button></p>
+        <div id="bonusMsg"></div>
+        <p class="muted">가점은 비우면 0입니다. 이 결과는 계산 보조용이며 <strong>"담당 검토 후 확정"</strong>입니다.</p>
+      </section>
+
+      <section class="card">
+        <h2>5. 검산</h2>
+        <p class="muted">연도마다 원자료 행 수(공가여부 1·0으로 집계한 행) = 단지별 합계 = 지역본부별 합계(미지정 단지 포함)를 관리호수·공가호수로 대조하고, 공급유형별 관리호수 합계 = 전체 관리호수를 대조합니다.</p>
+        <div id="checks"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../assets/common.js"></script>
+  <script src="../assets/result.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>공가율 내부평가 계산기</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>공가율 내부평가 계산기</h1>
+    <p class="sub">3B조 · 시작 페이지</p>
+  </header>
+
+  <main class="page">
+    <p class="notice">
+      <strong>[가상 자료]</strong> 이 도구의 단지·지역본부·수치는 모두 실습용 가상 정보입니다.
+      점수는 계산 보조용이며, 평가 결과는 <strong>"담당 검토 후 확정"</strong>입니다.
+    </p>
+
+    <section class="card">
+      <h2>메뉴</h2>
+      <ul class="menu">
+        <li>
+          <a href="pages/criteria.html">기능 A · 평가기준 계산기</a>
+          <span class="desc">연도별 원자료 CSV 3개 불러오기, 단지별 지역본부 지정, 만점·기본점수 저장</span>
+        </li>
+        <li>
+          <a href="pages/result.html">기능 B · 올해 평가 결과 계산기</a>
+          <span class="desc">공가율·개선율·점수 계산, 가점 입력, 검산 결과 확인</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>저장된 데이터 요약</h2>
+      <div id="summary"><p class="muted">불러오는 중…</p></div>
+    </section>
+
+    <section class="card">
+      <h2>백업</h2>
+      <p class="muted">저장된 데이터는 이 브라우저에만 있습니다. 다른 PC로 옮기거나 비우기 전에 백업을 내보내세요.</p>
+      <div class="actions">
+        <button type="button" id="btnExport">백업 내보내기</button>
+        <label class="file-btn">백업 가져오기
+          <input type="file" id="fileImport" accept=".json,application/json">
+        </label>
+        <button type="button" id="btnClear" class="danger">비우기</button>
+      </div>
+      <div id="backupMsg"></div>
+    </section>
+
+    <p class="credit">캐릭터 '하모' — 진주시 캐릭터, 사용 허락을 받아 사용</p>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script>
+    // 시작 페이지 — 저장소는 common.js의 공통 함수(loadData·exportJson·importJson·clearData)로만 쓴다
+    (function () {
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      function isEmpty(data) {
+        return data.evalYear === null &&
+          Object.keys(data.complexes).length === 0 &&
+          data.counts.length === 0 &&
+          Object.keys(data.files).length === 0;
+      }
+
+      // 요약: 평가 대상 해 · 단지 수 · 지역본부 수 · 연도별 원자료 행 수
+      function renderSummary() {
+        var data = loadData();
+        var box = document.getElementById("summary");
+        if (isEmpty(data)) {
+          box.innerHTML = '<p class="muted">저장된 데이터 없음 — 기능 A에서 원자료와 기준을 먼저 저장하세요.</p>';
+          return;
+        }
+        var years = Object.keys(data.files).sort();
+        var yearText = years.length
+          ? years.map(function (y) {
+              var rc = data.files[y] && data.files[y].rowCount;
+              return esc(y) + ": " + (typeof rc === "number" ? rc + "행" : "-");
+            }).join(" · ")
+          : "-";
+        box.innerHTML =
+          "<table>" +
+          '<tr><th>평가 대상 해</th><td class="num">' + (data.evalYear === null ? "-" : esc(data.evalYear)) + "</td></tr>" +
+          '<tr><th>단지 수</th><td class="num">' + Object.keys(data.complexes).length + "개</td></tr>" +
+          '<tr><th>지역본부 수</th><td class="num">' + data.regions.length + "개</td></tr>" +
+          '<tr><th>연도별 원자료 행 수</th><td class="num">' + yearText + "</td></tr>" +
+          "</table>";
+      }
+
+      function setMsg(kind, text) {
+        document.getElementById("backupMsg").innerHTML = text ? '<p class="' + kind + '">' + esc(text) + "</p>" : "";
+      }
+
+      document.getElementById("btnExport").addEventListener("click", function () {
+        exportJson();
+        setMsg("ok", "백업 파일을 내려받았습니다.");
+      });
+
+      document.getElementById("fileImport").addEventListener("change", function (ev) {
+        var input = ev.target;
+        var file = input.files[0];
+        input.value = ""; // 같은 파일을 다시 골라도 동작하게
+        if (!file) return;
+        importJson(file).then(function () {
+          renderSummary();
+          setMsg("ok", "백업을 가져왔습니다: " + file.name);
+        }, function (err) {
+          setMsg("error", err.message);
+        });
+      });
+
+      document.getElementById("btnClear").addEventListener("click", function () {
+        if (!window.confirm("저장된 데이터(원자료 집계·기준·가점)를 모두 지웁니다.\n지우기 전에 백업을 내보내는 것을 권합니다. 계속할까요?")) return;
+        clearData();
+        renderSummary();
+        setMsg("ok", "비웠습니다.");
+      });
+
+      renderSummary();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+/* 공통 모양 — 시작 페이지·기능 A·기능 B가 함께 씁니다(① 담당).
+ * 색 컨셉: 캐릭터 '하모'에서 뽑은 색 (docs/issues_draft/6.md, 이슈 #16)
+ */
+
+:root {
+  /* 하모 팔레트 */
+  --sky: #B6EAFC;          /* 하늘 — 머리띠 바탕 */
+  --sky-soft: #E8F7FE;     /* 옅은 하늘 — 페이지 바탕 */
+  --body: #B2CDFB;         /* 몸 — 캐릭터 배지 테두리 */
+  --body-shade: #8AB2F8;   /* 그늘 — 카드 제목 점·버튼 테두리 */
+  --water: #98D0F8;        /* 물결 — 머리띠 아래선 */
+  --accent-soft: #4A90E2;  /* 강조(장식·테두리) */
+  --pink: #FFBDBD;         /* 분홍 — "담당 검토 후 확정" 표시 */
+
+  /* 화면에 쓰는 이름 */
+  --bg: var(--sky-soft);
+  --card: #ffffff;
+  --text: #3F4A8A;         /* 남색 — 본문 글자 */
+  --muted: #5F6A9C;
+  --line: #CFE0FA;
+  --accent: #2F6CC0;       /* 링크 글자·주 버튼 바탕: #4A90E2는 흰 바탕 글자 대비가 약해(약 3.4:1) 한 단계 진하게(약 5.2:1) */
+  --ok-bg: #e6f4ea;
+  --ok-text: #17703a;
+  --warn-bg: #fff4e5;
+  --warn-text: #885b00;
+  --bad-bg: #ffebe9;
+  --bad-text: #cf222e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* 머리띠 — 하늘색 그라데이션 + 아래 물결선. 오른쪽 136px은 캐릭터 배지 자리(::after, 라운드 3) */
+.page-header {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--sky) 0%, #D4F1FD 100%);
+  padding: 18px 136px 30px 24px;
+  min-height: 112px;
+}
+.page-header::before {           /* 물결선: 물결색 반원을 가로로 이어 붙임 */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  background: radial-gradient(circle at 14px 14px, var(--water) 13px, transparent 14px) 0 0 / 28px 14px repeat-x;
+}
+.page-header::after {            /* 오른쪽 위 캐릭터 배지 — 그림은 이 CSS 기준 주소(assets/hamo.png)라 세 페이지 모두 같은 파일 */
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 24px;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 3px solid var(--body);
+  box-shadow: 0 2px 0 var(--body-shade);
+  background: #fff url("hamo.png") center 45% / 96% auto no-repeat;   /* 그림을 못 읽으면 흰 동그라미만 남음 */
+}
+.page-header h1, .page-header .sub { position: relative; }
+.page-header h1 { margin: 0; font-size: 22px; color: var(--text); }
+.page-header .sub { margin: 2px 0 0; color: #4A5590; font-size: 14px; }
+.page-header a { color: #24569C; font-weight: bold; }   /* 하늘 바탕에서 대비 4.5 이상 */
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+/* 캐릭터 출처(시작 페이지 맨 아래) */
+.credit { margin: 24px 0 0; text-align: center; font-size: 13px; color: var(--muted); }
+
+/* 좁은 화면: 배지를 줄여 제목을 가리지 않게 */
+@media (max-width: 480px) {
+  .page-header { padding: 14px 92px 26px 16px; min-height: 92px; }
+  .page-header::after { top: 10px; right: 14px; width: 64px; height: 64px; border-width: 2px; }
+  .page-header h1 { font-size: 19px; }
+  .page-header .sub { font-size: 13px; }
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(63, 74, 138, 0.06);
+}
+.card h2 { margin: 0 0 12px; font-size: 18px; }
+.card h2::before {               /* 카드 제목 앞 그늘색 점 */
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--body-shade);
+  vertical-align: middle;
+}
+
+.muted { color: var(--muted); }
+
+/* 안내·경고 상자 */
+.notice, .warn, .error, .ok {
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 0 0 16px;
+}
+.notice { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--body-shade); }
+/* "담당 검토 후 확정" 분홍 표시 — 세 페이지 안내 상자는 [가상 자료] 다음 두 번째 strong이 이 문구(②③ HTML을 고치지 않으려고 구조로 고름) */
+.notice strong:last-of-type:not(:first-of-type) {
+  background: var(--pink);
+  border-radius: 6px;
+  padding: 0 6px;
+}
+.warn   { background: var(--warn-bg); color: var(--warn-text); border: 1px solid #f0d8a8; }
+.error  { background: var(--bad-bg);  color: var(--bad-text);  border: 1px solid #f5c2c0; }
+.ok     { background: var(--ok-bg);   color: var(--ok-text);   border: 1px solid #b7dfc2; }
+
+/* 메뉴 */
+.menu { list-style: none; margin: 0; padding: 0; }
+.menu li { padding: 10px 0; border-top: 1px solid var(--line); }
+.menu li:first-child { border-top: 0; }
+.menu a { color: var(--accent); font-weight: bold; text-decoration: none; }
+.menu a:hover { text-decoration: underline; }
+.menu .desc { display: block; color: var(--muted); font-size: 14px; }
+
+/* 표 */
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+th { background: #EEF4FE; }
+td { background: var(--card); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* 입력·버튼 */
+button, input, select { font: inherit; }
+button {
+  padding: 6px 16px;
+  border: 1px solid var(--body-shade);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+}
+button:hover { background: #EEF4FE; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.primary:hover { background: #285DA6; }
+button.danger  { color: var(--bad-text); border-color: #f5c2c0; }
+input[type="number"], input[type="text"], select {
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+}
+input:focus, select:focus, button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--accent-soft);
+  outline-offset: 1px;
+}
+
+/* 버튼 줄 · 파일 고르기 버튼(시작 페이지 백업) */
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.file-btn {
+  display: inline-block;
+  padding: 6px 16px;
+  border: 1px solid var(--body-shade);
+  border-radius: 999px;
+  background: var(--card);
+  cursor: pointer;
+}
+.file-btn:hover { background: #EEF4FE; }
+.file-btn input[type="file"] { display: none; }
+
+/* 버튼처럼 보이는 페이지 이동 링크(기능 A → 기능 B) */
+.btn-link {
+  display: inline-block;
+  padding: 6px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  background: var(--card);
+  text-decoration: none;
+}
+.btn-link:hover { background: #eef4ff; }
+.btn-link[hidden] { display: none; }
+
+/* 일치/불일치 표시 */
+.badge { display: inline-block; padding: 0 8px; border-radius: 10px; font-size: 13px; }
+.badge.ok  { background: var(--ok-bg);  color: var(--ok-text);  border: 0; margin: 0; }
+.badge.bad { background: var(--bad-bg); color: var(--bad-text); }

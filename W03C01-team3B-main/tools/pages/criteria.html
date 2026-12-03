@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>평가기준 계산기 — 공가율 내부평가 계산기</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>평가기준 계산기</h1>
+    <p class="sub">기능 A · <a href="../index.html">시작 페이지로</a></p>
+  </header>
+
+  <main class="page">
+    <p class="notice">
+      <strong>[가상 자료]</strong> 가상 표본만 사용합니다. 파일은 이 브라우저 안에서만 읽으며 밖으로 보내지 않습니다.
+      평가 결과는 <strong>"담당 검토 후 확정"</strong>입니다.
+    </p>
+
+    <section class="card">
+      <h2>1. 평가 대상 해</h2>
+      <p>
+        <label>평가 대상 해 <input type="number" id="evalYear" min="2000" max="2100" step="1" placeholder="예: 2025"></label>
+      </p>
+      <p class="muted" id="yearHint">해를 넣으면 직전 1년·직전 2년이 정해집니다.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. 원자료 CSV (연도별 1개)</h2>
+      <p class="muted">필수 열: 연도(기준일), 단지명, 단지코드, 동, 호, 공가여부, 공급유형, 상세유형</p>
+      <div id="slots"></div>
+    </section>
+
+    <section class="card">
+      <h2>3. 단지 목록</h2>
+      <div id="complexes"></div>
+      <div id="regionWarn"></div>
+    </section>
+
+    <section class="card">
+      <h2>4. 만점·기본점수와 저장</h2>
+      <p>
+        <label>만점 <input type="number" id="fullScore" step="any" placeholder="예: 10"></label>
+        <label>기본점수 <input type="number" id="baseScore" step="any" placeholder="예: 4"></label>
+      </p>
+      <p class="actions">
+        <button type="button" class="primary" id="saveBtn">저장</button>
+        <a class="btn-link" id="goResult" href="result.html" hidden>기능 B에서 결과 보기 →</a>
+      </p>
+      <p class="warn" id="unsavedHint" hidden>저장하지 않은 변경은 기능 B에 반영되지 않습니다. 반영하려면 먼저 '저장'을 누르세요.</p>
+      <div id="saveMsg"></div>
+      <p class="muted">평가 결과는 <strong>"담당 검토 후 확정"</strong>입니다.</p>
+    </section>
+  </main>
+
+  <script src="../assets/common.js"></script>
+  <script src="../assets/criteria.js"></script>
+</body>
+</html>
